@@ -44,7 +44,7 @@ Debug 编译时 WebView 开了 `isInspectable`，Mac 上 Safari → 开发 → �
 
 推到 GitHub 上就会跑（`main.yml` 触发条件：任意分支 push、PR、打 `v*` tag、手动 `Run workflow`）：
 
-1. `macos-14` runner，选最新 Xcode
+1. `macos-15` runner，选最新 Xcode
 2. `brew install xcodegen` + `xcodegen generate`
 3. `xcodebuild` 关掉签名编 Release（`CODE_SIGNING_ALLOWED=NO`）
 4. 打包成 `Payload/Respring.app` → `Respring.ipa`
