@@ -1,0 +1,57 @@
+name: Respring
+
+options:
+  bundleIdPrefix: com.respring
+  deploymentTarget:
+    iOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  minimumXcodeGenVersion: "2.35.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    CLANG_ENABLE_MODULES: YES
+
+targets:
+  Respring:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      # 代码 / 资源目录（Web 目录单独用文件夹引用，见下）
+      - path: Respring
+        excludes:
+          - "Info.plist"
+          - "Web"
+      # 把你自己的 HTML 整套放进 Respring/Web/，作为文件夹引用整体打进包里，
+      # 这样 css/js/图片/字体的相对路径不会被打乱
+      - path: Respring/Web
+        type: folder
+    settings:
+      base:
+        PRODUCT_NAME: Respring
+        PRODUCT_BUNDLE_IDENTIFIER: com.respring.app
+        INFOPLIST_FILE: Respring/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_EMIT_LOC_STRINGS: NO
+        ENABLE_MODULE_VERIFIER: NO
+
+schemes:
+  Respring:
+    build:
+      targets:
+        Respring: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

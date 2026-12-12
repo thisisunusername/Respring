@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# XcodeGen 生成物（CI 里会自动生成，不需要提交）
+Respring.xcodeproj/
+
+# 构建产物
+build/
+DerivedData/
+Payload/
+*.ipa
+
+# Xcode 用户数据
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
